@@ -1,2 +1,5 @@
 node_modules/
 profile/data/
+.DS_Store
+__pycache__/
+*.pyc
