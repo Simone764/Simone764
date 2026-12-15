@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 13 commits, 0 pull requests, 0 issues, 0 stars, 1 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 11 commits, 12 pull requests, 0 issues, 0 stars, 1 repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages I write, by share of code"></picture>
 </p>
 
@@ -36,10 +36,8 @@
 </p>
 
 <p align="center">
-<a href="https://www.instagram.com/your_handle"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram: @your_handle"></picture></a>
+<a href="https://www.instagram.com/simocodes/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram: @simocodes"></picture></a>
 <a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="Github: @Simone764"></picture></a>
-<a href="https://www.linkedin.com/in/your-name"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="Linkedin: @your-name"></picture></a>
-<a href="mailto:you@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email: you@example.com"></picture></a>
 </p>
 
 <p align="center">
