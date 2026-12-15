@@ -1,0 +1,83 @@
+{
+  "username": "Simone764",
+  "name": "SIMONE",
+  "role": "Developer building AI tools, bots and web experiences",
+  "location": "Italy",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": { "x": 0.23, "y": 0.01, "size": 0.4 },
+    "backgroundTolerance": 42
+  },
+  "about": [
+    { "when": "today", "message": "building a GitHub profile out of squares" },
+    { "when": "this week", "message": "learning to ship faster with AI coding agents" },
+    { "when": "last month", "message": "[something you shipped]" },
+    { "when": "2024", "message": "[how you started]" }
+  ],
+  "stack": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Node.js",
+    "Next.js",
+    "React",
+    "Three.js",
+    "HTML",
+    "CSS",
+    "PowerShell",
+    "Claude",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "Simone764",
+      "link": "https://github.com/Simone764/Simone764",
+      "description": "This profile: animated SVG cards made of contribution squares, redrawn every day.",
+      "language": "JavaScript",
+      "tags": ["svg", "github-actions"]
+    },
+    {
+      "name": "[repo-name]",
+      "link": "https://github.com/Simone764",
+      "description": "[One sentence about what this project does.]",
+      "language": "TypeScript",
+      "tags": ["[tag]", "[tag]"]
+    },
+    {
+      "name": "[repo-name]",
+      "link": "https://github.com/Simone764",
+      "description": "[One sentence about what this project does.]",
+      "language": "Python",
+      "tags": ["[tag]", "[tag]"]
+    },
+    {
+      "name": "[repo-name]",
+      "link": "https://github.com/Simone764",
+      "description": "[One sentence about what this project does.]",
+      "language": "HTML",
+      "tags": ["[tag]", "[tag]"]
+    }
+  ],
+  "links": {
+    "instagram": "https://www.instagram.com/your_handle",
+    "github": "https://github.com/Simone764",
+    "linkedin": "https://www.linkedin.com/in/your-name",
+    "email": "you@example.com"
+  },
+  "colors": {
+    "light": {
+      "card": "#F2F6FC",
+      "border": "#D3DFEE",
+      "text": "#0B1424",
+      "muted": "#5A6A80",
+      "squares": ["#DFE8F4", "#B8D0F0", "#7FA9E8", "#1F6FEB", "#0B3D91"]
+    },
+    "dark": {
+      "card": "#0A0F17",
+      "border": "#1C2636",
+      "text": "#EEF4FB",
+      "muted": "#8B9AB0",
+      "squares": ["#101A2A", "#0F2D5C", "#1A4FA0", "#1F6FEB", "#58A6FF"]
+    }
+  }
+}
