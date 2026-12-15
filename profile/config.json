@@ -9,10 +9,14 @@
     "backgroundTolerance": 42
   },
   "about": [
-    { "when": "today", "message": "building a GitHub profile out of squares" },
-    { "when": "this week", "message": "learning to ship faster with AI coding agents" },
-    { "when": "last month", "message": "[something you shipped]" },
-    { "when": "2024", "message": "[how you started]" }
+    {
+      "when": "today",
+      "message": "building a GitHub profile out of squares"
+    },
+    {
+      "when": "this week",
+      "message": "learning to ship faster with AI coding agents"
+    }
   ],
   "stack": [
     "TypeScript",
@@ -35,27 +39,6 @@
       "description": "This profile: animated SVG cards made of contribution squares, redrawn every day.",
       "language": "JavaScript",
       "tags": ["svg", "github-actions"]
-    },
-    {
-      "name": "[repo-name]",
-      "link": "https://github.com/Simone764",
-      "description": "[One sentence about what this project does.]",
-      "language": "TypeScript",
-      "tags": ["[tag]", "[tag]"]
-    },
-    {
-      "name": "[repo-name]",
-      "link": "https://github.com/Simone764",
-      "description": "[One sentence about what this project does.]",
-      "language": "Python",
-      "tags": ["[tag]", "[tag]"]
-    },
-    {
-      "name": "[repo-name]",
-      "link": "https://github.com/Simone764",
-      "description": "[One sentence about what this project does.]",
-      "language": "HTML",
-      "tags": ["[tag]", "[tag]"]
     }
   ],
   "links": {

@@ -28,24 +28,33 @@ try {
 }
 
 const links = Object.entries(cfg.links).filter(([, v]) => v);
+const projects = cfg.projects.slice(0, 4);
+const linkLayout = links.length <= 2 ? { width: '49%', px: 630 } : links.length === 3 ? { width: '32%', px: 410 } : { width: '23%', px: 300 };
 const href = (kind, v) => (kind === 'email' && !v.startsWith('mailto:') ? 'mailto:' + v : v);
 
 // Every card, in README order. `width` is the share of the README it takes.
 const cards = [
   { id: 'header', width: '100%', make: (t) => headerCard(t, cfg, grid), alt: `${cfg.name} — ${cfg.role} — ${cfg.location}` },
-  { id: 'about', width: '100%', make: (t) => aboutCard(t, cfg), alt: 'About me, as a git log: ' + cfg.about.map((a) => `${a.message} (${a.when})`).join('; ') },
+  ...(cfg.about.length
+    ? [{ id: 'about', width: '100%', make: (t) => aboutCard(t, cfg), alt: 'About me, as a git log: ' + cfg.about.map((a) => `${a.message} (${a.when})`).join('; ') }]
+    : []),
   { id: 'stack', width: '100%', make: (t) => stackCard(t, cfg), alt: 'My stack: ' + cfg.stack.map((s) => s.name ?? s).join(', ') },
   { id: 'stats', width: '49%', row: 'pair1', make: (t) => statsCard(t, data), alt: statsAlt() },
   { id: 'languages', width: '49%', row: 'pair1', make: (t) => languagesCard(t, data), alt: 'Languages I write, by share of code' + (data.sample ? ' (sample data)' : '') },
   { id: 'streak', width: '100%', make: (t) => streakCard(t, data), alt: streakAlt() },
-  { id: 'projects', width: '100%', make: (t) => projectsHeadingCard(t, cfg), alt: 'Projects' },
-  ...cfg.projects.slice(0, 4).map((p, i) => ({
-    id: `project-${i + 1}`, width: '49%', row: i < 2 ? 'proj1' : 'proj2', link: p.link,
-    make: (t) => projectCard(t, p, i), alt: `${p.name}: ${p.description}`,
-  })),
+  ...(projects.length ? [{ id: 'projects', width: '100%', make: (t) => projectsHeadingCard(t, cfg), alt: 'Projects' }] : []),
+  // Projects sit in pairs; an odd one out takes the full width.
+  ...projects.map((p, i) => {
+    const alone = i === projects.length - 1 && projects.length % 2 === 1;
+    return {
+      id: `project-${i + 1}`, width: alone ? '100%' : '49%', row: alone ? undefined : `proj${Math.floor(i / 2)}`, link: p.link,
+      make: (t) => projectCard(t, p, i, alone ? 1280 : 630), alt: `${p.name}: ${p.description}`,
+    };
+  }),
+  // Link buttons share one row: wider when there are fewer of them.
   ...links.map(([kind, v], i) => ({
-    id: `link-${kind}`, width: '23%', row: 'links', link: href(kind, v),
-    make: (t) => linkCard(t, kind, v, i), alt: `${kind[0].toUpperCase() + kind.slice(1)}: ${linkHandle(kind, v)}`,
+    id: `link-${kind}`, width: linkLayout.width, row: 'links', link: href(kind, v),
+    make: (t) => linkCard(t, kind, v, i, linkLayout.px), alt: `${kind[0].toUpperCase() + kind.slice(1)}: ${linkHandle(kind, v)}`,
   })),
   { id: 'footer', width: '100%', make: (t) => footerCard(t, cfg), alt: 'git push origin main — Everything up-to-date' },
 ];

@@ -423,9 +423,14 @@ const LANG_COLORS = {
   Lua: '#000080', GLSL: '#5686A5', Astro: '#FF5A03', MDX: '#FCB32C',
 };
 
-export function projectCard(t, p, idx) {
+export function projectCard(t, p, idx, w = 630) {
   const T = 10;
-  const c = new Card({ w: 630, h: 220, theme: t, T, label: `${p.name}: ${p.description}` });
+  const perLine = Math.floor((w - 70) / charW(17));
+  // Paired cards keep one height; a full-width card shrinks to its text.
+  const lines = Math.min(2, wrap(p.description, perLine).length);
+  const h = w > 630 ? 220 - (2 - lines) * 30 : 220;
+  const c = new Card({ w, h, theme: t, T, label: `${p.name}: ${p.description}` });
+  const W = w;
   c.frame();
   const inn = c.appear('in', { at: 0.35, dur: 0.45, out: 8.9, ...RISE });
   // Repo glyph: 2x2 squares.
@@ -438,22 +443,22 @@ export function projectCard(t, p, idx) {
   const mini = [];
   for (let col = 0; col < 8; col++) {
     for (let row = 0; row < 3; row++) {
-      const x = 630 - 30 - (8 - col) * 14 + 2, y = 27 + row * 14;
+      const x = W - 30 - (8 - col) * 14 + 2, y = 27 + row * 14;
       const v = rnd();
       const lvl = v < 0.3 ? 0 : 1 + Math.floor(rnd() * 4);
       mini.push(`<rect x="${x}" y="${y}" width="11" height="11" rx="2.4" fill="${t.sq[0]}"/>`);
       if (lvl) mini.push(`<rect x="${x}" y="${y}" width="11" height="11" rx="2.4" fill="${t.sq[lvl]}" class="a ${pop} ${c.d((col + row) * 0.06 + idx * 0.1)}"/>`);
     }
   }
-  const desc = wrap(p.description, 50).slice(0, 2);
-  if (wrap(p.description, 50).length > 2) desc[1] = clip(desc[1] + ' …', 50);
+  const desc = wrap(p.description, perLine).slice(0, 2);
+  if (wrap(p.description, perLine).length > 2) desc[1] = clip(desc[1] + ' …', perLine);
   const lang = p.language || '';
   const parts = [
     c.text(56, 46, clip(p.name, 30), { size: 22, weight: 700, fill: t.strong }),
     ...desc.map((line, i) => c.text(32, 98 + i * 27, line, { size: 17 })),
   ];
   let x = 32;
-  const by = 182;
+  const by = h - 38;
   if (lang) {
     parts.push(`<rect x="${x}" y="${by - 12}" width="13" height="13" rx="3" fill="${LANG_COLORS[lang] ?? t.accent}"/>`);
     parts.push(c.text(x + 21, by, lang, { size: 15, fill: t.muted }));
@@ -461,7 +466,7 @@ export function projectCard(t, p, idx) {
   }
   for (const tag of p.tags ?? []) {
     const w = charW(13) * tag.length + 18;
-    if (x + w > 600) break;
+    if (x + w > W - 30) break;
     parts.push(`<rect x="${r2(x)}" y="${by - 17}" width="${r2(w)}" height="24" rx="6" fill="${t.tile}" stroke="${t.border}" stroke-width="1.2"/>`);
     parts.push(c.text(x + w / 2, by, tag, { size: 13, fill: t.muted, anchor: 'middle' }));
     x += w + 8;
@@ -482,11 +487,11 @@ export function linkHandle(kind, url) {
     return url;
   }
 }
-export function linkCard(t, kind, url, idx) {
+export function linkCard(t, kind, url, idx, w = 300) {
   const T = 10;
   const label = LINK_LABEL[kind] ?? kind;
   const handle = linkHandle(kind, url);
-  const c = new Card({ w: 300, h: 100, theme: t, T, label: `${label}: ${handle}` });
+  const c = new Card({ w, h: 100, theme: t, T, label: `${label}: ${handle}` });
   c.frame();
   const pop = c.appear('l', { at: 0.3, dur: 0.4, out: 8.9, ...POP });
   const inn = c.appear('t', { at: 0.5, dur: 0.4, out: 8.9, ...RISE });
@@ -497,9 +502,19 @@ export function linkCard(t, kind, url, idx) {
     `</g>`,
     `<g class="a ${inn} ${d}">`,
     c.text(90, 47, label, { size: 19, weight: 700 }),
-    c.text(90, 72, clip(handle, 19), { size: 14, fill: t.muted }),
+    c.text(90, 72, clip(handle, Math.floor((w - 110) / charW(14))), { size: 14, fill: t.muted }),
     `</g>`
   );
+  // Wide buttons get a short row of squares on the right, so they don't look empty.
+  if (w >= 400) {
+    const n = Math.min(10, Math.floor((w - 360) / 22));
+    const sqPop = c.appear('s', { at: 0.6, dur: 0.3, out: 8.9, ...POP });
+    for (let i = 0; i < n; i++) {
+      const x = w - 30 - (n - i) * 22 + 4;
+      c.add(`<rect x="${x}" y="41" width="18" height="18" rx="4" fill="${t.sq[0]}"/>`);
+      c.add(`<rect x="${x}" y="41" width="18" height="18" rx="4" fill="${t.sq[1 + Math.floor((i / n) * 4)]}" class="a ${sqPop} ${c.d(idx * 0.18 + i * 0.07)}"/>`);
+    }
+  }
   return c.render();
 }
 

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, as a git log: building a GitHub profile out of squares (today); learning to ship faster with AI coding agents (this week); [something you shipped] (last month); [how you started] (2024)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, as a git log: building a GitHub profile out of squares (today); learning to ship faster with AI coding agents (this week)"></picture>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 14 commits, 0 pull requests, 0 issues, 0 stars, 1 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 11 commits, 12 pull requests, 0 issues, 0 stars, 1 repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages I write, by share of code"></picture>
 </p>
 
@@ -26,18 +26,12 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Simone764/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Simone764: This profile: animated SVG cards made of contribution squares, redrawn every day."></picture></a>
-<a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="[repo-name]: [One sentence about what this project does.]"></picture></a>
+<a href="https://github.com/Simone764/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="100%" alt="Simone764: This profile: animated SVG cards made of contribution squares, redrawn every day."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="[repo-name]: [One sentence about what this project does.]"></picture></a>
-<a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="[repo-name]: [One sentence about what this project does.]"></picture></a>
-</p>
-
-<p align="center">
-<a href="https://www.instagram.com/simocodes/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram: @simocodes"></picture></a>
-<a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="Github: @Simone764"></picture></a>
+<a href="https://www.instagram.com/simocodes/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="49%" alt="Instagram: @simocodes"></picture></a>
+<a href="https://github.com/Simone764"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="49%" alt="Github: @Simone764"></picture></a>
 </p>
 
 <p align="center">
